@@ -1,0 +1,8 @@
+{
+  "source": {"instrument":"SBER", "board":"TQBR", "start_date":"2018-01-01", "moex_base":"https://iss.moex.com/iss/engines/stock/markets/shares/boards", "cbr_url":"https://www.cbr.ru/rss/RssPress", "timeout_seconds":20, "attempts":3, "retry_cap_seconds":30, "review_days":30, "page_size":500},
+  "storage": {"database":"data.sqlite3", "artifacts":"artifacts", "moex_ca":"certs/russian_trusted_root_ca.crt"},
+  "features": {"lags":[1,2,5,10], "rolling_window":5},
+  "validation": {"train_fraction":0.8, "validation_fraction_of_train":0.2, "historical_test_start":"2025-07-01", "historical_test_end":"2026-11-27"},
+  "models": {"seed":42, "ridge_alphas":[1,10], "forest_leaf_sizes":[5,10], "forest_trees":100, "search_budget":5},
+  "monitoring": {"minimum_new":30, "evaluation_size":10, "psi_threshold":0.25, "mae_factor":1.5, "minimum_facts":10, "release_mae_ratio":0.98, "release_rmse_ratio":1.0}
+}

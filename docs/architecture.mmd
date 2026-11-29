@@ -1,0 +1,22 @@
+flowchart LR
+    ISS[Мосбиржа ISS<br/>дневные свечи] -->|JSON| Ingest[Загрузка и проверка TLS]
+    RSS[Банк России<br/>RSS пресс-релизов] -->|XML| Ingest
+    Ingest --> DB[(SQLite<br/>исходные данные и журнал)]
+    DB --> Quality[Контроль качества<br/>и карантин]
+    Quality --> Features[Единое формирование<br/>рыночных признаков]
+    DB --> Text[Обработка RSS<br/>и сопоставление по времени]
+    Features --> Train[Временная валидация<br/>и подбор моделей]
+    Train --> Experiments[Локальный журнал<br/>и снимки экспериментов]
+    Train --> Explain[Интерпретация<br/>исследовательской модели]
+    Features --> Forecast[Прогноз активной версии]
+    Registry[Локальный реестр<br/>моделей] --> Forecast
+    Forecast --> Monitor[Мониторинг фактов<br/>и распределений]
+    Monitor -->|рекомендация оператору| Candidate[Обучение и оценка<br/>кандидата]
+    Candidate --> Registry
+    DB --> UI[Streamlit]
+    Text --> UI
+    Quality --> UI
+    Experiments --> UI
+    Explain --> UI
+    Forecast --> UI
+    Monitor --> UI

@@ -1,0 +1,17 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", pad=0.3, nodesep=0.35];
+  node [shape=box, style="rounded,filled", fillcolor="#e9f2fa", color="#4c6b80", fontname="DejaVu Sans", fontsize=10];
+  edge [color="#536f81", fontname="DejaVu Sans", fontsize=9];
+  iss [label="Мосбиржа ISS\nдневные свечи"]; rss [label="Банк России\nRSS пресс-релизов"];
+  ingest [label="Загрузка\nи проверка TLS"]; db [label="SQLite\nисходные данные и журнал", shape=cylinder];
+  quality [label="Контроль качества\nи карантин"]; text [label="Обработка RSS\nи сопоставление по времени"];
+  features [label="Единое формирование\nрыночных признаков"]; train [label="Временная валидация\nи подбор моделей"];
+  experiments [label="Локальный журнал\nи снимки экспериментов"]; explain [label="Интерпретация\nисследовательской модели"];
+  registry [label="Локальный реестр\nмоделей"]; forecast [label="Прогноз активной версии"];
+  monitor [label="Мониторинг фактов\nи распределений"]; candidate [label="Обучение и оценка\nкандидата"];
+  ui [label="Streamlit", fillcolor="#fff3d6"];
+  iss -> ingest [label="JSON"]; rss -> ingest [label="XML"]; ingest -> db; db -> quality; quality -> features; db -> text;
+  features -> train; train -> experiments; train -> explain; features -> forecast; registry -> forecast; forecast -> monitor;
+  monitor -> candidate [label="рекомендация\nоператору"]; candidate -> registry;
+  db -> ui; text -> ui; quality -> ui; experiments -> ui; explain -> ui; forecast -> ui; monitor -> ui;
+}

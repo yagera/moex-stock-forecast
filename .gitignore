@@ -1,0 +1,80 @@
+# Python: виртуальные окружения и кэш
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Локальные настройки, ключи и редакторы
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.pem
+.vscode/
+.idea/
+.DS_Store
+
+# Локальные данные и результаты: права распространения не подтверждены
+/artifacts/
+/data.sqlite3
+/data.sqlite3-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+pipeline.log
+
+# Архивы, отчёты и материалы, сохраняемые только локально
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+/*.pdf
+/*.docx
+/*.pptx
+/moex-stock-forecast-review/
+/report_materials/
+/АРХИВЫ_SHA256.md
+/ПРОВЕРКА_АРХИВОВ.txt
+/ЧТО ЗАГРУЗИТЬ В ЛИЧНЫЙ КАБИНЕТ.md
+/docs/*.png
+/docs/проверки.md
+/docs/соответствие.md
+/docs/защита.md
+/docs/тестовый-сценарий.txt
+
+# Внутренние и отчётные скрипты, не нужные для запуска прототипа
+/scripts/report.py
+/scripts/report_materials.py
+/scripts/package_final.py
+/scripts/build_figures.py
+
+# Служебные файлы агентов и редакторов
+.codex/
+.agents/
+AGENTS.local.md
+*.log
+*.swp
+*.swo
+*~
+
+# Защита от случайного добавления сертификатов, учетных данных и копий
+*.crt
+!/certs/russian_trusted_root_ca.crt
+.netrc
+.ssh/
+.aws/
+/credentials.json
+/secrets.json
+*.bak
+*.orig
+/docs/*.jpg
+/docs/*.jpeg
